@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolox - Buy & Send Robux</title>
+  <style>
+    :root {
+      --bg-dark: #111214;
+      --bg-nav: #191b1d;
+      --bg-card: #232527;
+      --bg-card-hover: #2d3033;
+      --text-main: #ffffff;
+      --text-muted: #bdbebe;
+      --accent-green: #00b06f;
+      --accent-green-hover: #009e63;
+      --accent-blue: #335fff;
+      --border-color: #393b3d;
+      --gold: #f5c542;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: var(--bg-nav);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border: 4px solid #fff;
+      transform: rotate(12deg);
+      display: inline-block;
+      border-radius: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .user-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .balance-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .robux-hex {
+      width: 18px;
+      height: 18px;
+      background-color: var(--gold);
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1050px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1e2229 0%, #2a2d34 100%);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-banner h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .header-banner p {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background-color: var(--text-main);
+      color: var(--bg-dark);
+    }
+
+    /* Buy Grid */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .package-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, background-color 0.2s;
+      position: relative;
+    }
+
+    .package-card:hover {
+      background-color: var(--bg-card-hover);
+      transform: translateY(-3px);
+    }
+
+    .bonus-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(0, 176, 111, 0.2);
+      color: #00e691;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .robux-amount {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .robux-amount .robux-hex {
+      width: 26px;
+      height: 26px;
+      font-size: 15px;
+    }
+
+    .package-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .buy-btn {
+      width: 100%;
+      background-color: var(--accent-green);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .buy-btn:hover {
+      background-color: var(--accent-green-hover);
+    }
+
+    /* Send Section */
+    .send-section {
+      display: none;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .send-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-box h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--text-main);
+    }
+
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .quick-btn {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--text-main);
+    }
+
+    .send-submit-btn {
+      width: 100%;
+      background-color: var(--accent-blue);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .send-submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Transaction History */
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .history-meta span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .amount-plus { color: #00e691; font-weight: 700; }
+    .amount-minus { color: #ff5c5c; font-weight: 700; }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .modal h3 { margin-bottom: 10px; font-size: 20px; }
+    .modal p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent-green);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #232527;
+      border-left: 4px solid var(--accent-green);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      font-weight: 600;
+      font-size: 14px;
+      transform: translateY(120%);
+      transition: transform 0.3s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo-area">
+      <div class="logo">
+        <span class="logo-icon"></span>
+        ROLOX
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active" onclick="switchTab('buy')">Robux</a>
+        <a href="#" onclick="switchTab('send')">Send Robux</a>
+      </div>
+    </div>
+    <div class="user-status">
+      <div class="balance-pill" title="Your Rolox Balance">
+        <span class="robux-hex">R</span>
+        <span id="navBalance">1,250</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="header-banner">
+      <div>
+        <h1>Get Robux on Rolox</h1>
+        <p>Purchase Robux packages to upgrade your avatar, unlock game passes, or send Robux to friends.</p>
+      </div>
+      <div class="balance-pill" style="font-size: 18px; padding: 10px 18px;">
+        <span class="robux-hex">R</span>
+        <span id="bannerBalance">1,250</span> Robux
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabBuy" onclick="switchTab('buy')">Buy Robux</button>
+      <button class="tab-btn" id="tabSend" onclick="switchTab('send')">Send Robux</button>
+    </div>
+
+    <!-- Section 1: Buy Robux -->
+    <div id="buySection" class="packages-grid">
+      <!-- Packages rendered via JS -->
+    </div>
+
+    <!-- Section 2: Send Robux -->
+    <div id="sendSection" class="send-section">
+      <div class="card-box">
+        <h2>Transfer Robux to a Player</h2>
+        <form id="sendForm" onsubmit="handleSendRobux(event)">
+          <div class="form-group">
+            <label for="recipient">Recipient Username</label>
+            <input type="text" id="recipient" placeholder="e.g. Builderman99" required>
+          </div>
+          <div class="form-group">
+            <label for="sendAmount">Amount (Robux)</label>
+            <input type="number" id="sendAmount" min="1" placeholder="Enter Robux amount" required>
+            <div class="quick-amounts">
+              <button type="button" class="quick-btn" onclick="setAmount(100)">+100</button>
+              <button type="button" class="quick-btn" onclick="setAmount(500)">+500</button>
+              <button type="button" class="quick-btn" onclick="setAmount(1000)">+1,000</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="note">Message (Optional)</label>
+            <textarea id="note" rows="2" placeholder="Enjoy the Robux!"></textarea>
+          </div>
+          <button type="submit" class="send-submit-btn">Send Robux Now</button>
+        </form>
+      </div>
+
+      <div class="card-box">
+        <h2>Recent Activity</h2>
+        <ul class="history-list" id="historyList">
+          <li class="history-item">
+            <div class="history-meta">
+              <strong>Welcome Bonus</strong>
+              <span>Rolox System</span>
+            </div>
+            <div class="amount-plus">+1,250 R$</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <h3 id="modalTitle">Confirm Purchase</h3>
+      <p id="modalText">Are you sure you want to buy 500 Robux for $4.99?</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-confirm" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Action successful!</div>
+
+  <script>
+    let currentBalance = 1250;
+    let pendingPurchase = null;
+
+    const robuxPackages = [
+      { robux: 500, price: "$4.99", bonus: "Web Rate", desc: "Great for avatar accessories and emotes." },
+      { robux: 1000, price: "$9.99", bonus: "+25% Web Value", desc: "Ideal for game passes and outfits." },
+      { robux: 2000, price: "$19.99", bonus: "+25% Web Value", desc: "Popular choice for regular players." },
+      { robux: 5250, price: "$49.99", bonus: "Includes 250 Bonus", desc: "Best for bundles and multiple games." },
+      { robux: 11000, price: "$99.99", bonus: "Includes 1,000 Bonus", desc: "For collectors and heavy spenders." },
+      { robux: 24000, price: "$199.99", bonus: "Best Value", desc: "Maximum Robux pack for creators & VIPs." }
+    ];
+
+    function renderPackages() {
+      const grid = document.getElementById("buySection");
+      grid.innerHTML = robuxPackages.map((pkg, index) => `
+        <div class="package-card">
+          <span class="bonus-badge">${pkg.bonus}</span>
+          <div>
+            <div class="robux-amount">
+              <span class="robux-hex">R</span>
+              <span>${pkg.robux.toLocaleString()}</span>
+            </div>
+            <p class="package-desc">${pkg.desc}</p>
+          </div>
+          <button class="buy-btn" onclick="openBuyModal(${index})">${pkg.price}</button>
+        </div>
+      `).join("");
+    }
+
+    function updateBalanceUI() {
+      document.getElementById("navBalance").innerText = currentBalance.toLocaleString();
+      document.getElementById("bannerBalance").innerText = currentBalance.toLocaleString();
+    }
+
+    function switchTab(tab) {
+      const buySec = document.getElementById("buySection");
+      const sendSec = document.getElementById("sendSection");
+      const tabBuy = document.getElementById("tabBuy");
+      const tabSend = document.getElementById("tabSend");
+
+      if (tab === "buy") {
+        buySec.style.display = "grid";
+        sendSec.style.display = "none";
+        tabBuy.classList.add("active");
+        tabSend.classList.remove("active");
+      } else {
+        buySec.style.display = "none";
+        sendSec.style.display = "grid";
+        tabSend.classList.add("active");
+        tabBuy.classList.remove("active");
+      }
+    }
+
+    function openBuyModal(index) {
+      pendingPurchase = robuxPackages[index];
+      document.getElementById("modalTitle").innerText = "Confirm Robux Purchase";
+      document.getElementById("modalText").innerText = 
+        `Add ${pendingPurchase.robux.toLocaleString()} Robux (${pendingPurchase.price}) to your Rolox balance?`;
+      document.getElementById("confirmModal").style.display = "flex";
+
+      document.getElementById("confirmActionBtn").onclick = () => {
+        currentBalance += pendingPurchase.robux;
+        updateBalanceUI();
+        addHistory(`Purchased ${pendingPurchase.robux.toLocaleString()} Robux`, pendingPurchase.price, `+${pendingPurchase.robux.toLocaleString()} R$`, true);
+        closeModal();
+        showToast(`Successfully added ${pendingPurchase.robux.toLocaleString()} Robux!`);
+      };
+    }
+
+    function closeModal() {
+      document.getElementById("confirmModal").style.display = "none";
+    }
+
+    function setAmount(val) {
+      const input = document.getElementById("sendAmount");
+      const current = parseInt(input.value) || 0;
+      input.value = current + val;
+    }
+
+    function handleSendRobux(e) {
+      e.preventDefault();
+      const recipient = document.getElementById("recipient").value.trim();
+      const amount = parseInt(document.getElementById("sendAmount").value);
+      const note = document.getElementById("note").value.trim();
+
+      if (!recipient) return;
+      if (isNaN(amount) || amount <= 0) {
+        showToast("Please enter a valid Robux amount.", true);
+        return;
+      }
+      if (amount > currentBalance) {
+        showToast("Insufficient Robux balance!", true);
+        return;
+      }
+
+      currentBalance -= amount;
+      updateBalanceUI();
+      addHistory(`Sent to @${recipient}`, note || "Robux Transfer", `-${amount.toLocaleString()} R$`, false);
+      
+      document.getElementById("sendForm").reset();
+      showToast(`Sent ${amount.toLocaleString()} Robux to @${recipient}!`);
+    }
+
+    function addHistory(title, subtitle, amountStr, isPositive) {
+      const list = document.getElementById("historyList");
+      const li = document.createElement("li");
+      li.className = "history-item";
+      li.innerHTML = `
+        <div class="history-meta">
+          <strong>${title}</strong>
+          <span>${subtitle}</span>
+        </div>
+        <div class="${isPositive ? 'amount-plus' : 'amount-minus'}">${amountStr}</div>
+      `;
+      list.prepend(li);
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.style.borderLeftColor = isError ? "#ff5c5c" : "#00b06f";
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    // Initialize
+    renderPackages();
+  </script>
+</body>
+  </html>
+  
